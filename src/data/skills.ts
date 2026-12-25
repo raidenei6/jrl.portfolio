@@ -44,6 +44,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "MySQL", mark: "SQL" },
       { name: "Firebase", mark: "FB" },
       { name: "Supabase", mark: "SB" },
+      { name: "Cloudinary", mark: "CL" },
     ],
   },
   {
