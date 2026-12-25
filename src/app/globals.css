@@ -1,0 +1,418 @@
+@import "tailwindcss";
+
+:root {
+  --gold-gray: #9f9295;
+  --gold-primary: #e0aa3e;
+  --gold-light: #faf398;
+  --gold-dark: #b88a44;
+  --dark-bg: #080808;
+  --light-bg: #f7f7f5;
+  --dark-text: #151515;
+  --white-text: #ffffff;
+  --muted-text: #a0a0a0;
+  --gold-gradient: linear-gradient(
+    110deg,
+    #9f9295 0%,
+    #e0aa3e 35%,
+    #faf398 55%,
+    #b88a44 100%
+  );
+  --font-inter: "Inter", Arial, sans-serif;
+  --font-space-grotesk: "Space Grotesk", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-gold-gray: var(--gold-gray);
+  --color-gold-primary: var(--gold-primary);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-dark-bg: var(--dark-bg);
+  --color-light-bg: var(--light-bg);
+  --color-dark-text: var(--dark-text);
+  --color-white-text: var(--white-text);
+  --color-muted-text: var(--muted-text);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--light-bg);
+  color: var(--dark-text);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dark-page {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--dark-bg);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 2%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 2%) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.dark-page::before,
+.dark-page::after {
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  content: "";
+}
+
+.dark-page > header,
+.light-page > header {
+  z-index: 20;
+}
+
+.dark-page > section,
+.light-page > section {
+  position: relative;
+  z-index: 1;
+}
+
+.dark-page::before {
+  top: -14rem;
+  left: -10rem;
+  width: clamp(18rem, 44vw, 40rem);
+  background: radial-gradient(
+    circle,
+    rgb(224 170 62 / 22%),
+    rgb(224 170 62 / 8%) 42%,
+    transparent 72%
+  );
+  animation: dark-page-glow 18s ease-in-out infinite alternate;
+}
+
+.dark-page::after {
+  top: 38%;
+  right: -8rem;
+  width: clamp(16rem, 32vw, 30rem);
+  background: radial-gradient(
+    circle,
+    rgb(184 138 68 / 18%),
+    rgb(184 138 68 / 6%) 44%,
+    transparent 72%
+  );
+  animation: dark-page-glow-reverse 24s ease-in-out infinite alternate;
+}
+
+.dark-page--about {
+  background-image:
+    radial-gradient(
+      ellipse 44rem 34rem at 8% 4%,
+      rgb(224 170 62 / 11%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 38rem 32rem at 94% 48%,
+      rgb(184 138 68 / 7%),
+      transparent 74%
+    ),
+    linear-gradient(rgb(255 255 255 / 2%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 2%) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    72px 72px,
+    72px 72px;
+}
+
+.dark-page--skills {
+  background-image:
+    radial-gradient(
+      ellipse 50rem 34rem at 50% 0%,
+      rgb(224 170 62 / 10%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 36rem 30rem at 100% 66%,
+      rgb(159 146 149 / 8%),
+      transparent 74%
+    ),
+    linear-gradient(rgb(255 255 255 / 2%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 2%) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    72px 72px,
+    72px 72px;
+}
+
+.dark-page--skills::before {
+  top: -18rem;
+  left: 28%;
+}
+
+.dark-page--skills::after {
+  top: 44%;
+  right: -7rem;
+}
+
+.light-page {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--light-bg);
+  background-image:
+    radial-gradient(
+      ellipse 44rem 34rem at 8% 4%,
+      rgb(224 170 62 / 12%),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 38rem 32rem at 94% 48%,
+      rgb(184 138 68 / 8%),
+      transparent 74%
+    ),
+    linear-gradient(rgb(184 138 68 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(184 138 68 / 3%) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    84px 84px,
+    84px 84px;
+}
+
+.light-page::before,
+.light-page::after {
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  content: "";
+}
+
+.light-page::before {
+  top: -14rem;
+  left: -10rem;
+  width: clamp(18rem, 44vw, 40rem);
+  background: radial-gradient(
+    circle,
+    rgb(224 170 62 / 20%),
+    rgb(224 170 62 / 7%) 42%,
+    transparent 72%
+  );
+  animation: dark-page-glow 18s ease-in-out infinite alternate;
+}
+
+.light-page::after {
+  top: 38%;
+  right: -8rem;
+  width: clamp(16rem, 32vw, 30rem);
+  background: radial-gradient(
+    circle,
+    rgb(184 138 68 / 14%),
+    rgb(184 138 68 / 5%) 44%,
+    transparent 72%
+  );
+  animation: dark-page-glow-reverse 24s ease-in-out infinite alternate;
+}
+
+.light-page--home::before {
+  top: 42rem;
+}
+
+.light-page--home::after {
+  top: 64%;
+}
+
+.light-page--projects::after {
+  top: 42%;
+}
+
+.light-page--contact::before {
+  left: 18%;
+}
+
+.light-page--contact::after {
+  top: 46%;
+}
+
+.home-projects-surface {
+  background-image:
+    radial-gradient(
+      ellipse at 84% 24%,
+      rgb(224 170 62 / 11%),
+      transparent 36rem
+    ),
+    linear-gradient(rgb(184 138 68 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(184 138 68 / 3%) 1px, transparent 1px);
+  background-size:
+    auto,
+    84px 84px,
+    84px 84px;
+}
+
+::selection {
+  background: var(--gold-primary);
+  color: var(--dark-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-primary);
+  outline-offset: 3px;
+}
+
+.page-enter {
+  animation: page-enter 520ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.polish-card {
+  transition:
+    translate 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.polish-action {
+  transition:
+    transform 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.contact-cta-link {
+  background: var(--gold-gradient);
+  box-shadow:
+    0 12px 30px rgb(184 138 68 / 24%),
+    inset 0 1px 0 rgb(255 255 255 / 60%);
+}
+
+.contact-cta-ring {
+  inset: 7px;
+  transition: inset 220ms ease;
+}
+
+.contact-cta-arrow {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .polish-card:hover {
+    translate: 0 -3px;
+    box-shadow: 0 14px 34px rgb(0 0 0 / 8%);
+  }
+
+  .polish-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgb(184 138 68 / 18%);
+  }
+
+  .contact-cta-link:hover {
+    box-shadow:
+      0 16px 36px rgb(184 138 68 / 32%),
+      inset 0 1px 0 rgb(255 255 255 / 72%);
+  }
+
+  .contact-cta-link:hover .contact-cta-ring {
+    inset: 10px;
+  }
+
+  .contact-cta-link:hover .contact-cta-arrow {
+    transform: translateX(3px);
+    background-color: rgb(255 255 255 / 32%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: scroll-reveal 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dark-page-glow {
+  from {
+    transform: translate3d(-1.5rem, -1rem, 0) scale(0.92);
+  }
+
+  to {
+    transform: translate3d(2.5rem, 2rem, 0) scale(1.08);
+  }
+}
+
+@keyframes dark-page-glow-reverse {
+  from {
+    transform: translate3d(1.5rem, -1rem, 0) scale(1.05);
+  }
+
+  to {
+    transform: translate3d(-2rem, 2rem, 0) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .page-enter,
+  .scroll-reveal {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .dark-page::before,
+  .dark-page::after {
+    animation: none;
+  }
+
+  .light-page::before,
+  .light-page::after {
+    animation: none;
+  }
+}
